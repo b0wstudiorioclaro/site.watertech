@@ -1,0 +1,1215 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("assets/google-sans-flex.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+:root {
+  --blue: #0b2c62;
+  --navy: #041c31;
+  --page-color: #f3f3f3;
+  --surface: #fff;
+  --muted: #415677;
+  --border: #cfdad9;
+  --focus-color: #2781d3;
+  --error-color: var(--navy);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 12px;
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+  --header-height: 76px;
+  --content-width: 1512px;
+  --transition-fast: 180ms ease;
+  --shadow-panel: 0 16px 48px #041c3133;
+  --layer-header: 20;
+  --layer-skip: 30;
+  --layer-preloader: 100;
+  font-family: "Google Sans Flex", Arial, sans-serif;
+  color: var(--blue);
+  background: var(--page-color);
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top));
+}
+body { margin: 0; }
+#smooth-wrapper { overflow-x: clip; }
+button, input, textarea, select { font: inherit; }
+button, summary { cursor: pointer; }
+[disabled] { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--focus-color); outline-offset: var(--space-1); }
+.page-canvas a:focus-visible, .site-footer a:focus-visible { outline-offset: 2px; }
+
+.preloader-active { overflow: hidden; }
+.site-preloader {
+  position: fixed;
+  z-index: var(--layer-preloader);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f3f6f5;
+  animation: preloader-exit 280ms ease-in 1720ms both;
+}
+.preloader-logo {
+  position: relative;
+  width: clamp(170px, 42vw, 248px);
+  aspect-ratio: 137.903 / 56.46;
+}
+.preloader-symbol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 31.66%;
+  animation: preloader-spin 1350ms cubic-bezier(.34,.05,.23,1) both;
+}
+.preloader-symbol img,
+.preloader-wordmark img { display: block; width: 100%; height: auto; }
+.preloader-symbol-texture {
+  position: absolute;
+  inset: 1.06% 1.45% 18.37% .76%;
+  background: url("assets/9d0dbf59306afc54.png") center / 100% 100%;
+  mask: url("assets/5603b46ffb580ff9.svg") center / 100% 100% no-repeat;
+}
+.preloader-wordmark { position: absolute; inset: auto 0 0; overflow: hidden; }
+.preloader-wordmark img {
+  animation: preloader-wordmark-rise 760ms cubic-bezier(.2,.72,.3,1) 600ms both;
+}
+@keyframes preloader-spin {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+@keyframes preloader-wordmark-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes preloader-exit { to { opacity: 0; } }
+
+.skip-link {
+  position: fixed;
+  z-index: var(--layer-skip);
+  inset: max(10px, env(safe-area-inset-top)) auto auto max(10px, env(safe-area-inset-left));
+  padding: 10px var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.page-canvas {
+  position: relative;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+}
+.page-section, .site-footer { scroll-margin-top: var(--space-3); }
+.home { --screen-height: 100vh; }
+.home .page-canvas > .page-section { min-height: var(--screen-height); }
+.fixed-header {
+  position: fixed;
+  z-index: var(--layer-header);
+  left: 50%;
+  translate: -50% 0;
+  overflow: visible;
+  view-transition-name: site-header;
+}
+.fixed-header [data-name="Contato"],
+[data-name="Setores produtivos"]:has(> a[data-name="Botão / Contorno"]),
+[data-name="Ação"]:has(> a[data-name="Botão / Sobre foto"]),
+[data-name="Onde estamos"] > [data-name="Texto"]:has(> a[data-name="Botão / Contorno azul"]) {
+  overflow: visible;
+}
+.fixed-header > div:has(.language-picker) {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  column-gap: 12px;
+}
+.fixed-header > div:has(.language-picker) > [data-name="Contato"], .header-brand > [data-name="Marca"] { width: auto; }
+.header-brand { display: flex; align-items: center; gap: var(--space-3); }
+.header-brand > .language-picker {
+  margin-inline: auto clamp(12px, calc((100vw - 1100px) * .2), 110px);
+}
+
+.language-picker { position: relative; flex: none; color: var(--blue); }
+.language-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #aebfc1;
+  border-radius: var(--radius-pill);
+  background: #ffffff80;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+.language-trigger::-webkit-details-marker { display: none; }
+.language-trigger::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 1px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.language-picker[open] .language-trigger { background: var(--surface); border-color: var(--blue); }
+.language-picker[open] .language-trigger::after { margin-top: 3px; transform: rotate(225deg); }
+.language-trigger img, .language-options img { flex: none; object-fit: cover; border-radius: 3px; }
+.language-options {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 8px) 0 auto auto;
+  width: max-content;
+  min-width: 185px;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+}
+.language-options button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+.language-trigger:hover, .language-options button:is(:hover, [aria-pressed=true]) { background: #e6f0ff; }
+.language-options button[aria-pressed=true] { font-weight: 650; }
+.language-options button[aria-pressed=true]::after { content: "✓"; margin-inline-start: auto; }
+.fixed-header a:hover,
+.page-section a:hover,
+.site-footer a:hover { filter: brightness(.94); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):not(:disabled, [aria-disabled="true"]):is(
+    :has(> [data-name="Cápsula de texto"]),
+    a[data-name^="Botão /"],
+    a[data-name="Conheça a WaterTech"],
+    a[data-name="Conhecer nossas soluções"],
+    a[data-name="Ir · cases"],
+    .mobile-menu-button,
+    .privacy-action,
+    [data-slide-step]
+  ) {
+    transition: translate 220ms ease, scale 140ms ease, filter 220ms ease, background-color var(--transition-fast);
+
+    & [data-name^="Ícone / up-"], & [data-name="V2 / Ícone / up / blue"] {
+      transition: rotate 260ms ease, translate 260ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        translate: 0 -2px;
+        filter: drop-shadow(0 3px 3px #041c3130);
+      }
+
+      &:hover :is([data-name^="Ícone / up-"], [data-name="V2 / Ícone / up / blue"]) {
+        rotate: 45deg;
+        translate: 2px 0;
+      }
+    }
+
+    &:focus-visible :is([data-name^="Ícone / up-"], [data-name="V2 / Ícone / up / blue"]) {
+      rotate: 45deg;
+      translate: 2px 0;
+    }
+
+    &:active {
+      translate: 0 1px;
+      scale: .97;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home [data-name="Três soluções"] > a {
+    transition: scale 360ms cubic-bezier(.2,.7,.3,1);
+  }
+  .home [data-name="Três soluções"] [data-name^="Ícone / diagonal"] {
+    transition: rotate 360ms cubic-bezier(.2,.7,.3,1);
+  }
+  .home [data-name="Três soluções"] > a:is(:hover, :focus-visible) {
+    z-index: 1;
+    /* GSAP resets inline scale while applying the scroll translation. */
+    scale: 1.08 !important;
+  }
+  .home [data-name="Três soluções"] > a:is(:hover, :focus-visible) [data-name^="Ícone / diagonal"] {
+    rotate: 45deg;
+  }
+}
+
+@media (max-width: 739px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home [data-name="Três soluções"] > a:is(:hover, :focus-visible) { scale: 1.05 !important; }
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #154364;
+  border-radius: var(--radius-pill);
+  color: #142631;
+}
+.desktop-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.desktop-nav a:hover { background-color: #d7e2ec; }
+.desktop-nav a[aria-current] { color: white; background-color: var(--blue); }
+.desktop-nav a:focus-visible { outline-offset: -3px; }
+
+[data-name="Índice das áreas"] > a {
+  padding-inline: clamp(16px, 1.55vw, 24px);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+[data-name="Índice das áreas"] > a > p { transition: color var(--transition-fast); }
+[data-name="Índice das áreas"] > a > [data-name="Ícone"] { transition: background-color var(--transition-fast); }
+[data-name="Índice das áreas"] > a:is(:hover, :focus-visible) {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  filter: none;
+}
+[data-name="Índice das áreas"] > a:is(:hover, :focus-visible) > p { color: var(--surface); }
+[data-name="Índice das áreas"] > a:is(:hover, :focus-visible) > [data-name="Ícone"] { background-color: #ffffff24; }
+[data-name="Índice das áreas"] > a:is(:hover, :focus-visible) > [data-name="Ícone"] img { filter: brightness(0) invert(1); }
+.page-canvas [data-name="Índice das áreas"] > a:focus-visible {
+  outline-color: var(--surface);
+  outline-offset: -4px;
+}
+.mobile-menu-button, .mobile-nav { display: none; }
+[style*="mask-image:"] { mask-repeat: no-repeat; mask-size: 100% 100%; }
+
+.hero-panoramic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-video { position: absolute; inset: 0; display: block; pointer-events: none; }
+.page-hero { overflow: hidden; }
+.page-canvas h1 { font-size: clamp(44px, 3.5vw, 64px); line-height: 1.02; letter-spacing: -.055em; }
+.page-canvas h2 { font-size: clamp(34px, 3vw, 49px); line-height: 1.08; letter-spacing: -.045em; }
+.page-hero h1 { white-space: normal; }
+.hero-title-line { display: block; }
+.reveal-word, .reveal-char { display: inline-block; }
+.reveal-word { white-space: nowrap; }
+[data-reveal-hero] .hero-title-line:has(.reveal-char) {
+  overflow: clip;
+  overflow-clip-margin: .12em;
+}
+
+.home-operations {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 90px;
+  color: white;
+  background: var(--navy);
+  border-radius: 48px;
+}
+.operations-intro { width: 440px; max-width: 100%; }
+.operations-intro > * + * { margin-top: 20px; }
+.operations-intro > div { max-width: 100%; }
+.operations-intro p { font-size: 18px; line-height: 1.55; }
+.operations-intro a { width: fit-content; }
+.operations-intro a p { font-size: 15px; }
+.operations-carousel { position: relative; width: 640px; height: 600px; flex: none; touch-action: pan-y pinch-zoom; }
+
+.pet-packshot {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #eff4fb;
+}
+
+.sector-grid,
+.quality-records {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  width: min(100%, 1360px);
+}
+.sector-grid li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-top: 1px solid #cfdad9;
+  color: var(--blue);
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.22;
+}
+.sector-grid li::before {
+  flex: 0 0 6px;
+  height: 6px;
+  background: #28617e;
+  border-radius: 50%;
+  content: "";
+}
+
+.quality-records { width: min(100%, 1288px); gap: 24px; }
+.quality-records li {
+  padding: clamp(10px, 1.5vw, 18px);
+  border-radius: 24px;
+  background: #fbfaf8;
+  color: #07192b;
+  font-weight: 600;
+}
+.quality-record-preview {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: #060606;
+}
+#sec-173-6070 [data-name="Título e acesso"],
+#sec-173-6070 [data-name="Identidade da seção"] { max-width: 100%; }
+#sec-173-6070 [data-name="Identidade da seção"] { align-items: center; }
+#sec-173-6070 [data-name="Identidade da seção"] p { max-width: 100%; }
+
+.case-result-period { color: #495b6d; font-size: 14px; line-height: 1.4; }
+.case-result { color: #07192b; font-size: 15px; line-height: 1.18; }
+.case-result strong { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.04em; }
+.case-result strong:last-child { color: #1554bb; }
+.home-case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 1316px);
+}
+.home-case-grid > a { width: 100%; min-width: 0; }
+.home-case-grid [data-name^="Registros oficiais"] { width: 100%; }
+.home-case-grid [data-name^="Registros oficiais"] > div {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 196 / 143;
+}
+.home-case-grid [data-name="Indicador, prazo e ação"] { margin-top: auto; }
+
+@media (max-width: 999px) {
+  .home-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .home-case-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: 210ms ease-out both route-enter; mix-blend-mode: normal; }
+::view-transition-group(root), ::view-transition-group(site-header) { animation-duration: 210ms; }
+@keyframes route-enter { from { opacity: 0; } }
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.faq-item {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.faq-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 70px;
+  padding: 12px clamp(14px, 2vw, 22px);
+  list-style: none;
+}
+.faq-summary::-webkit-details-marker { display: none; }
+.faq-summary:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.faq-question {
+  color: var(--blue);
+  font-size: clamp(16px, 2vw, 23px);
+  line-height: 1.22;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.faq-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 4vw, 42px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #edf2f1;
+}
+.faq-icon img { transition: transform 180ms ease; }
+.faq-item[open] .faq-icon img { transform: rotate(45deg); }
+.faq-answer { padding: 0 clamp(14px, 2vw, 22px) 16px; line-height: 1.45; }
+.faq-item:not([open]) .faq-answer { display: none; }
+
+.contact-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 15px;
+  color: var(--navy);
+  border: 1px solid #cfdbdd;
+  background: #f8f8f5;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+}
+textarea.contact-input { min-height: 99px; resize: vertical; }
+.contact-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.contact-consent input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--blue);
+}
+.page-canvas .contact-city { font-size: clamp(27px, 3.4vw, 39px); line-height: 1.12; letter-spacing: -.05em; }
+.form-note, .contact-privacy-note, .form-errors {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.form-errors { color: var(--error-color); }
+.contact-input[aria-invalid="true"] { border-color: var(--error-color); }
+.contact-privacy-note a, .contact-consent a { text-decoration: underline; text-underline-offset: .18em; }
+.contact-consent { cursor: pointer; }
+.form-submit { max-width: 100%; text-align: left; }
+.form-submit > [data-name="Cápsula de texto"] {
+  min-width: 0;
+  flex-shrink: 1;
+  padding-inline: clamp(10px, 2vw, 20px);
+}
+
+.site-footer [data-name="Informações legais"] { flex-wrap: wrap; gap: var(--space-3); white-space: normal; }
+.site-footer [data-name="Informações legais"] > div { flex-wrap: wrap; width: auto; max-width: 100%; gap: var(--space-2) var(--space-4); }
+.site-footer [data-name="Informações legais"] > p { max-width: 100%; }
+.site-footer [data-name="Informações legais"] a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.policy-canvas {
+  width: min(100%, var(--content-width));
+  padding: calc(var(--header-height) + var(--space-8)) var(--space-5) var(--space-8);
+  zoom: 1;
+}
+.policy-document, .policy-footer { max-width: 760px; margin-inline: auto; }
+.policy-document h1 { margin-bottom: var(--space-5); }
+.policy-meta { color: var(--muted); font-size: 14px; }
+.policy-body section { margin-block: var(--space-6); scroll-margin-top: var(--space-4); }
+.policy-body section h2 {
+  margin-bottom: var(--space-2);
+  font-size: clamp(22px, 3vw, 27px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.policy-body p, .policy-body dd, .privacy-dialog-body p { margin-bottom: var(--space-3); line-height: 1.6; }
+.policy-inventory { display: grid; gap: var(--space-4); }
+.policy-inventory > div { padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-control); }
+.policy-inventory dt { font-weight: 700; margin-bottom: var(--space-3); overflow-wrap: anywhere; }
+.policy-inventory dd:last-child { margin-bottom: 0; }
+.policy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.policy-footer nav { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.policy-body a, .policy-footer a, .privacy-link, .privacy-dialog-body a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+.privacy-link { color: var(--blue); }
+
+.privacy-dialog-open { overflow: hidden; }
+.privacy-dialog {
+  width: min(720px, calc(100% - 2 * var(--space-4)));
+  max-height: min(760px, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2 * var(--space-4)));
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  color: var(--blue);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+.privacy-dialog[open] { display: flex; flex-direction: column; }
+.privacy-dialog::backdrop { background: #041c3166; }
+.privacy-dialog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.privacy-dialog-header h2 { font-size: clamp(20px, 4vw, 27px); line-height: 1.2; font-weight: 600; }
+.privacy-dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--space-5); }
+.privacy-action {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-pill);
+  color: var(--blue);
+  font-weight: 600;
+}
+.privacy-action:hover { background: #e6f0ff; }
+.privacy-permalink { display: inline-flex; align-items: center; min-height: 24px; margin-bottom: var(--space-4); }
+.privacy-status:not(:empty) { margin-top: var(--space-3); }
+.privacy-settings-actions, .cookie-notice-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+
+.cookie-notice {
+  position: fixed;
+  z-index: calc(var(--layer-header) - 1);
+  inset-inline-start: max(16px, env(safe-area-inset-left));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  width: min(390px, calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right))));
+  max-height: calc(100dvh - max(16px, env(safe-area-inset-bottom)) - max(16px, env(safe-area-inset-top)));
+  overflow: auto;
+  padding: clamp(16px, 3vw, 24px);
+  color: var(--blue);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cookie-notice-heading { display: flex; align-items: center; gap: var(--space-2); }
+.cookie-notice h2 { font-size: clamp(19px, 4.5vw, 23px); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; }
+.cookie-notice p { margin-block: var(--space-2); color: var(--muted); }
+.cookie-notice-links > * { display: inline-flex; align-items: center; min-height: 24px; }
+.cookie-notice-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-notice:not([hidden]) { animation: cookie-notice-enter 460ms cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes cookie-notice-enter {
+    from { opacity: 0; translate: 0 14px; }
+  }
+}
+
+.operation-slide {
+  left: 50%;
+  top: 0;
+  width: 366px;
+  height: 499px;
+  border-radius: 37px;
+  padding: 25px;
+  transform: translateX(-50%) scale(.78);
+  opacity: 0;
+  text-align: left;
+  pointer-events: none;
+  transition: transform 650ms cubic-bezier(.2,.75,.25,1), opacity 450ms;
+}
+.operation-slide[data-position="current"] {
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(-50%);
+}
+.operation-slide[data-position="previous"],
+.operation-slide[data-position="next"] {
+  z-index: 2;
+  opacity: .55;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.operation-slide[data-position="previous"] { transform: translateX(-83%) scale(.85); }
+.operation-slide[data-position="next"] { transform: translateX(-17%) scale(.85); }
+.operations-carousel [data-name="Controles"] {
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  overflow: visible;
+}
+.operations-carousel [data-name="Controles"] > [data-name="Indicadores"] {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: visible;
+}
+.operations-carousel [data-slide-index] {
+  display: grid;
+  place-items: center;
+  flex-shrink: 1;
+  min-width: 0;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+.operations-carousel [data-slide-index]::after {
+  content: "";
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: #ffffff4d;
+}
+.operations-carousel [data-slide-index][aria-current="true"]::after { background: #b9d5eb; }
+.operations-carousel [data-slide-index]:focus-visible,
+.operations-carousel [data-slide-step]:focus-visible { outline-color: white; outline-offset: -2px; }
+
+@media (min-width: 1101px) {
+  .fixed-header { width: 100%; height: var(--header-height); }
+
+  .page-canvas > .page-section {
+    height: auto;
+    padding-block: 52px;
+    justify-content: center;
+  }
+  .home .page-canvas > :is(.page-section, .site-footer) {
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+    translate: none;
+    transform: none;
+  }
+
+  .page-canvas > .page-hero:has([data-name="H1 e mensagem comercial"]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 20px;
+    left: 50%;
+    translate: -50% 0;
+    width: 100vw;
+    padding: 120px 60px 44px;
+    border-radius: 0 0 44px 44px;
+  }
+  .page-hero > :is([data-name^="Fotografia"], [data-name="Sombra na composição"], [data-name="Contraste para leitura"]),
+  .page-hero > div[style*="background-image: linear-gradient"] {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .page-hero > [data-name^="Fotografia"] img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .page-hero [data-name="H1 e mensagem comercial"],
+  .page-hero [data-name="Navegação de áreas e soluções"] {
+    position: relative;
+    inset: auto;
+    width: min(100%, 1392px);
+    overflow: visible;
+  }
+  .page-hero [data-name="H1 e mensagem comercial"] { gap: 36px; justify-content: space-between; }
+  .page-hero h1 { width: auto; flex: 1; max-width: 850px; }
+  .page-hero [data-name="Linha da navegação inferior"] { display: none; }
+  .page-hero [data-name="Navegação de áreas e soluções"] { border-top: 1px solid #edf6fa66; padding-top: 18px; }
+  .page-hero[data-name="Topo do case"] { padding-top: 110px; }
+
+  .home #sec-173-5972 { align-items: stretch; }
+  .home #sec-173-6003 {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 55% 45%;
+  }
+  .home #sec-173-6003 > div { position: relative; inset: auto; }
+  .home #sec-173-6003 [data-name="Fotografia institucional"] { width: 112%; }
+  .home #sec-173-6003 [data-name="Perfil da WaterTech"] { width: 100%; height: auto; z-index: 1; }
+  .internal [data-name="Quem somos"] [data-name^="Fotografia institucional"] { height: min(430px, 42vh); }
+  .internal [data-name^="Área ·"] [data-name^="Painel ·"] { padding: 38px; }
+  .internal [data-name^="Área ·"] [data-name="Apresentação"] > :first-child { max-height: 370px; }
+  .internal [data-name="Área · Soluções para o dia a dia"] { padding-block: 38px; }
+  .internal [data-name="Painel · Soluções para o dia a dia"] { gap: 16px; padding: 30px; }
+}
+
+@media (max-width: 1100px) {
+  :root { --header-height: 66px; }
+  .fixed-header {
+    left: 0;
+    translate: none;
+    height: calc(var(--header-height) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(var(--space-5), env(safe-area-inset-right)) 0 max(var(--space-5), env(safe-area-inset-left));
+    justify-content: space-between;
+    overflow: visible;
+    background: #f3f3f3ee;
+    width: 100%;
+  }
+  .fixed-header > div { width: auto; padding: 0; overflow: visible; }
+  .fixed-header > .language-picker { margin-inline: auto 8px; }
+  .fixed-header > div > :not([data-name="Marca"], .header-brand) { display: none; }
+  .fixed-header [data-name="Marca"] { width: auto; zoom: .75; }
+  .mobile-menu-button {
+    display: block;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--blue);
+    border-radius: 30px;
+  }
+  .mobile-nav {
+    position: absolute;
+    inset: calc(100% + 8px) 16px auto;
+    display: grid;
+    padding: 12px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--shadow-panel);
+    max-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-nav a { display: flex; align-items: center; min-height: 44px; padding: 9px 12px; border-radius: 10px; }
+  .mobile-nav a[aria-current] { background: #e6f0ff; }
+  .cookie-notice {
+    max-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top) - max(16px, env(safe-area-inset-bottom)) - 8px);
+    overscroll-behavior: contain;
+  }
+  .cookie-notice-links > * { min-height: 40px; }
+  .contact-input { font-size: 16px; }
+  [data-contact-form] label { white-space: normal; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 1511px) {
+  .home { --screen-height: 100svh; }
+  .page-canvas > .page-section,
+  .page-canvas > .site-footer {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 42px max(var(--space-5), env(safe-area-inset-right)) 42px max(var(--space-5), env(safe-area-inset-left));
+    overflow: visible;
+    transform: none;
+    translate: none;
+  }
+  .page-section :where(div, section, article, form, a, p, label, h1, h2):not(.absolute) {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .page-canvas > .page-section { justify-content: center; }
+  .page-section [class*="min-w-full"] { min-width: 100%; width: 100%; }
+  .page-canvas :where(p, h1, h2, label) { max-width: 100%; }
+  .page-canvas p[class*="whitespace-pre-wrap"] { white-space: normal; }
+  .page-canvas :where(h1, h2) { text-box-trim: none; }
+  .page-canvas h2 { font-size: clamp(28px, 5.4vw, 42px); line-height: 1.08; letter-spacing: -.045em; }
+  .page-canvas h1 { font-size: clamp(35px, 8vw, 56px); line-height: 1.02; letter-spacing: -.055em; }
+  .page-canvas .page-hero { overflow: hidden; }
+  .page-canvas .page-hero:has([data-name="H1 e mensagem comercial"]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 18px;
+    padding-top: 126px;
+    padding-bottom: 30px;
+    border-radius: 0 0 32px 32px;
+    left: auto;
+    translate: none;
+    width: 100%;
+  }
+  .page-hero > [data-name^="Fotografia"],
+  .page-hero > [data-name="Sombra na composição"],
+  .page-hero > [data-name="Contraste para leitura"],
+  .page-hero > div[style*="background-image: linear-gradient"] { inset: 0; width: 100%; height: 100%; }
+  .page-hero [data-name="Linha da navegação inferior"] { display: none; }
+  .page-hero [data-name="H1 e mensagem comercial"],
+  .page-hero [data-name="Navegação de áreas e soluções"] {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 20px;
+  }
+  .page-hero [data-name="H1 e mensagem comercial"] { align-items: flex-start; flex-direction: column; }
+  .page-hero [data-name="Navegação de áreas e soluções"] { border-top: 1px solid #edf6fa66; padding-top: 14px; }
+  .page-hero [data-name="Mensagem e contato"] { width: 100%; }
+  .page-hero[data-name="Topo do case"] { padding-top: 100px; }
+
+  .internal .page-section:not(.page-hero) [class*="w-["]:not(.absolute):not([data-name^="Ícone"]):not([class*="rounded-full"]),
+  .page-canvas :is([data-name="faq"], [data-name="Setores produtivos"], .site-footer) [class*="w-["]:not(.absolute):not([data-name^="Ícone"]),
+  .home :is([data-name="Cases · Resultados reais"], [data-name="Atendimento consultivo"]) [class*="w-["]:not(.absolute):not([data-name^="Ícone"]) {
+    max-width: 100%;
+  }
+  .page-canvas :is([data-name="Título e introdução"], [data-name="Título e resumo"], [data-name="Manifesto"], [data-name="Etapas"], [data-name="Indicadores"], [data-name="Canais"], [data-name="Conteúdo"], [data-name="Fotos"], [data-name="Linha de cases"], [data-name="Linha de produtos"], [data-name="Setores produtivos"], [data-name="Fotografia e compromisso"], [data-name="Onde estamos"], [data-name^="Chamada ·"], [data-name^="Banner ·"], [data-name^="Case em destaque ·"]) {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .page-canvas :is([data-name^="Área 0"], [data-name="Apresentação"], [data-name="Aplicações e produtos"], [data-name="Título e acesso"], [data-name="Informações legais"], [data-name^="Segmentos "], [data-name="Destaque"]) {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .page-canvas :is([data-name^="Área 0"], [data-name="Apresentação"], [data-name="Aplicações e produtos"], [data-name="Linha de produtos"], [data-name="Linha de cases"], [data-name="Informações legais"], [data-name="Destaque"]) > :not(.absolute):not([data-name^="Ícone"]) {
+    flex: 0 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  .page-canvas :is([data-name="Etapas"], [data-name="Indicadores"], [data-name="Painel de indicadores"], [data-name="Painel de benefícios"], [data-name="Conteúdo"], [data-name^="Case em destaque ·"]) > [class*="flex-[1_0_0]"] {
+    flex: 1 1 240px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .page-canvas :is([data-name="Painel de indicadores"], [data-name="Painel de benefícios"]) [data-name="Título e introdução"] { justify-content: flex-start; }
+  .page-canvas :is([data-name="Painel de indicadores"], [data-name="Painel de benefícios"]) [class*="justify-between"] { flex-wrap: wrap; }
+  .page-canvas [data-name="Título e introdução"] > [class*="flex-[1_0_0]"] { flex: 1 1 100%; }
+  .page-canvas :is([data-name="Valores"], [data-name="Lista de valores"], [data-name="Apresentação"],
+    [data-name="Resultado"], [data-name="Produtos da linha"]) { flex-wrap: wrap; }
+  .page-canvas [data-name="Produtos da linha"] > :is(div, a).flex { flex-wrap: wrap; column-gap: var(--space-3); }
+  .page-canvas :is([data-name="Compromisso da WaterTech"], [data-name="Lista de valores"], [data-name="Produtos da linha"],
+    [data-name="Detalhes do case"], [data-name="Case em destaque"], [data-name="Dados do projeto"]) p {
+    flex-shrink: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .page-canvas [data-name="Canais"] > div { flex: 1 1 min(100%, 204px); }
+  .page-canvas [data-name="Detalhes do case"] > [data-name="Conteúdo"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-canvas [data-name="Detalhes do case"] [data-name="Dados do projeto"] { width: 100%; }
+  .page-canvas [data-name="Dados do projeto"] > div { flex-wrap: wrap; column-gap: var(--space-2); }
+  .page-canvas [data-name="Indicadores"] > div > p:first-child,
+  .page-canvas :is([data-name="Resultado"], [data-name="Destaque"]) > p:first-child {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.12;
+    white-space: normal;
+  }
+  .page-canvas [data-name="Antes e depois"] { width: 100%; }
+  .page-canvas [data-name^="Case em destaque ·"] [data-name="Antes e depois"] > div {
+    flex: 1 1 0;
+    min-width: 0;
+    height: clamp(140px, 36vw, 340px);
+  }
+  .page-canvas [data-name^="Case em destaque ·"] [data-name="Conteúdo do case"] { flex: 1 1 100%; }
+  .page-canvas [data-name^="Banner ·"] > [data-name="Texto"] { flex: 1 1 min(100%, 300px); }
+  .page-canvas [data-name="Onde estamos"] > [data-name="Texto"] { flex: 1 1 min(100%, 280px); }
+  .page-canvas [data-name="Onde estamos"] > [data-name^="Mapa"] { flex: 1 1 min(100%, 500px); }
+  .page-canvas [data-name="Compromisso da WaterTech"] { flex: 1 1 min(100%, 340px); }
+  .page-canvas [data-name="Título e resumo"] > [data-name="Título"] p { white-space: normal; }
+  .site-footer [data-name="Informações legais"] > div { justify-content: flex-start; }
+  .page-canvas :is([data-name="Linha de produtos"], [data-name="Linha de cases"]) > :not(.absolute) { height: auto; min-height: 0; }
+  .page-canvas :is([data-name="Linha de produtos"], [data-name="Linha de cases"]) > :not(.absolute) > :not(.absolute) { max-width: 100%; }
+  .page-canvas [data-name="Apresentação"] { flex-direction: column; align-items: stretch; }
+  .page-canvas [data-name="Apresentação"] [data-name="Destaque"] > * { width: auto; flex-basis: auto; }
+  .page-canvas [data-name="Destaque"] { align-items: center; }
+  .page-canvas [data-name^="Área 0"] { padding: 20px; }
+  .page-canvas [data-name^="Área 0"] > :is(p, div):last-child { white-space: normal; }
+  .page-canvas :is([data-name^="Filtros por"], [data-name="Marca e quatro grupos"], [data-name="Direitos e privacidade"]) { flex-wrap: wrap; gap: 20px; }
+  .page-canvas [data-name^="Painel"]:not([data-name="Painel de indicadores"]),
+  .page-canvas :is([data-name="Painel de indicadores"], [data-name^="Chamada ·"], [data-name^="Banner ·"]) {
+    padding: 24px;
+  }
+  .internal .page-section:not(.page-hero) [class*="h-["]:not(.absolute):has(> [class*="object-cover"]) {
+    max-height: 360px;
+  }
+  .internal .page-section [data-name*="Fotografia"]:has(> img):not(.absolute) { max-height: 320px; }
+  .page-canvas [data-name="Aplicações e produtos"] > [data-name="Onde aplicamos"] { height: auto; padding: clamp(18px, 3.5vw, 36px); }
+  .page-canvas [data-name="Onde aplicamos"] [data-name="Lista"] p { flex-shrink: 1; white-space: normal; }
+
+  .home [data-name="Três soluções"],
+  .home [data-name="Fotografia e perfil"],
+  .home [data-name="Atendimento consultivo"] { flex-direction: column; align-items: stretch; gap: 18px; }
+  .home [data-name="Três soluções"] > a { width: 100%; height: 320px; }
+  .home [data-name="Três soluções"] > a > :nth-child(-n+2) { width: 100%; height: 100%; }
+  .home [data-name="Três soluções"] [data-name="Texto da solução"] { inset: auto 16px 20px; width: auto; }
+  .home [data-name="Três soluções"] [data-name^="Ver desafios"] { inset: 16px 16px auto auto; }
+  .home [data-name="Fotografia e perfil"] { display: grid; }
+  .home [data-name="Fotografia e perfil"] { grid-template-columns: minmax(0, 1fr); }
+  .home [data-name="Fotografia e perfil"] > * { position: relative; inset: auto; width: 100%; max-width: 100%; }
+  .home [data-name="Fotografia institucional"] { height: 280px; }
+  .home [data-name="Perfil da WaterTech"] { padding: 24px; height: auto; }
+  .home [data-name="Perfil da WaterTech"] > * { max-width: 100%; }
+  .home .home-operations { flex-direction: column; gap: 24px; border-radius: 32px; overflow: hidden; }
+  .home .operations-carousel {
+    width: 100%;
+    height: 420px;
+    padding: 0;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .operations-carousel > div { width: 100%; }
+  .operation-slide { width: min(270px, 67vw); height: 345px; padding: 16px; }
+  .operations-carousel [data-name="Controles"] { top: auto; bottom: 14px; gap: 10px; }
+
+  .page-canvas [data-name="faq"] [data-name="Título e introdução"] { flex-wrap: wrap; gap: 12px; }
+  .page-canvas [data-name="Atendimento consultivo"] {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 24px;
+    align-items: stretch;
+    padding: 30px 18px;
+    border-radius: 28px;
+  }
+  .page-canvas [data-name="Atendimento consultivo"] > :not([aria-hidden]) { max-width: 100%; height: auto; }
+  .page-canvas [data-name="Atendimento consultivo"] [data-name="Abertura do contato"] { max-width: 100%; }
+  .page-canvas [data-name="Abertura do contato"] > :first-child {
+    font-size: clamp(34px, 8vw, 48px);
+    line-height: 1.03;
+    word-break: normal;
+    text-box-trim: none;
+  }
+  .page-canvas [data-contact-form] {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .page-canvas [data-contact-form] > div {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .page-canvas [data-contact-form] > div > div:not([data-name^="Ícone"]) { max-width: 100%; }
+  .site-footer [data-name="Marca e quatro grupos"] > * { flex-basis: 40%; }
+}
+
+@media (max-width: 1100px) {
+  .sector-grid, .quality-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-canvas [role="heading"][aria-level="2"] {
+    font-size: clamp(28px, 5.4vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    white-space: normal;
+    text-box-trim: none;
+  }
+  .page-canvas [role="heading"][aria-level="2"] > p { line-height: inherit; }
+  .internal [data-name="Fotografia e compromisso"] { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .internal [data-name="Fotografia e compromisso"] > [data-name^="Fotografia"] {
+    width: 100%;
+    height: clamp(175px, 48vw, 320px);
+    margin-inline: 0;
+  }
+  .page-canvas :is([data-name="Atuação"], [data-name="Compromisso da WaterTech"]) { padding: clamp(18px, 4vw, 30px); }
+  .page-canvas [data-name="Filtros por segmento"] { gap: 8px; }
+  .page-canvas [data-name="Filtros por segmento"] > :is(a, div) {
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 14px;
+  }
+  .page-canvas [data-name="Filtros por segmento"] p { flex-shrink: 1; white-space: normal; overflow-wrap: anywhere; }
+  .page-canvas [data-name="Linha de cases"] [data-name="DBO final"] { flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
+  .page-canvas [data-name="Linha de cases"] [data-name="DBO final"] p { font-size: clamp(22px, 4.4vw, 34px); line-height: 1.15; }
+}
+
+@media (min-width: 740px) and (max-width: 1511px) {
+  .home [data-name="Três soluções"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home [data-name="Três soluções"] [data-name="Texto da solução"] > * { max-width: 100%; }
+  .home [data-name="Três soluções"] [data-name="Texto da solução"] > :first-child { font-size: clamp(23px, 3.1vw, 32px); line-height: 1.08; }
+  .home [data-name="Três soluções"] [data-name="Texto da solução"] > :first-child p { line-height: inherit; }
+  .home [data-name="Fotografia e perfil"] { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .home .home-operations { flex-direction: row; padding-inline: 32px; }
+  .home .operations-intro { flex: 1; }
+  .home .operations-carousel { width: 54%; }
+  .page-canvas :is([data-name="Linha de produtos"], [data-name="Linha de cases"]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1511px) {
+  .fixed-header > div { width: min(calc(100% - 2 * var(--space-8)), 1391px); }
+  .page-canvas > .page-section:not(.page-hero),
+  .page-canvas > .site-footer { padding-inline: clamp(32px, 4.2vw, 60px); }
+  .page-canvas .page-hero:has([data-name="H1 e mensagem comercial"]) { padding-inline: clamp(32px, 4.2vw, 60px); }
+  .page-hero [data-name="H1 e mensagem comercial"] { flex-direction: row; flex-wrap: nowrap; align-items: flex-end; }
+  .page-hero [data-name="Mensagem e contato"] { width: min(34%, 375px); min-width: 340px; }
+  .home [data-name="Três soluções"] { grid-template-columns: 1.38fr 1fr 1fr; }
+  .home [data-name="Três soluções"] > a { height: clamp(320px, 30vw, 430px); }
+  .page-canvas :is([data-name="Linha de produtos"], [data-name="Linha de cases"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page-canvas [data-name="Linha de produtos"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1101px) and (max-width: 1199px) {
+  .desktop-nav a { padding-inline: 10px; }
+}
+
+@media (max-width: 560px) {
+  .sector-grid { grid-template-columns: 1fr; }
+  .sector-grid li { min-height: 44px; }
+  .quality-records { gap: 12px; }
+  .operations-carousel [data-name="Controles"] { gap: var(--space-1); }
+  .operations-carousel [data-name="Indicadores"] { gap: 2px; }
+  .operations-carousel [data-slide-step] { width: 44px; height: 44px; margin: 0; }
+  .operations-carousel [data-slide-index] { height: 44px; }
+  .page-canvas [data-name="Detalhes do case"] :is([data-name="Dados do projeto"], [data-name="Desafio, solução e resultados"] > div),
+  .page-canvas [data-name="Apresentação"] [data-name="Destaque"] { padding-inline: var(--space-4); }
+  .page-canvas [data-name="Desafio, solução e resultados"] > div { flex-direction: column; gap: var(--space-3); }
+  .page-canvas [data-name="Desafio, solução e resultados"] [data-name="Texto"] { width: 100%; }
+  .page-canvas [data-name="Título e resumo"] :is(p,h1) { overflow-wrap: anywhere; }
+  .page-canvas :is([data-name="Compromisso da WaterTech"], [data-name="Atuação"], [data-name="Lista de valores"]) { padding-inline: var(--space-4); }
+}
+
+@media (max-width: 739px) {
+  .home .page-canvas > .page-section:not(.page-hero) { min-height: 0; }
+  .page-canvas .reveal-word { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .site-footer [data-name="Rodapé / Link"] { min-height: 44px; }
+}
+
+@media (max-width: 420px) {
+  .page-hero [data-name="Mensagem e contato"] a [data-name="Cápsula de texto"] { padding-inline: 14px; }
+  .page-hero [data-name="Mensagem e contato"] a [data-name="Cápsula de texto"] p { font-size: 14px; }
+  .page-hero [data-name="Mensagem e contato"] a [data-name="Ícone em círculo"] { width: 44px; height: 44px; }
+  .home [data-name="Três soluções"] > a { height: 245px; }
+  .home [data-name="Texto da solução"] > :first-child { font-size: 27px; line-height: 1.1; }
+  .home [data-name="Texto da solução"] > :first-child p { line-height: inherit; }
+  .home [data-name="Texto da solução"] > :nth-child(2) { font-size: 15px; line-height: 1.4; }
+}
+
+.home .home-consumer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 3.2vw, 48px);
+  width: min(100%, 1392px);
+  margin-inline: auto;
+  padding: clamp(36px, 5vw, 72px) clamp(16px, 4vw, 56px);
+  border-radius: clamp(22px, 3vw, 36px);
+  background: #edf2f1;
+  text-align: center;
+}
+.home-consumer-intro { width: min(100%, 860px); }
+.home .home-consumer-intro h2 {
+  font-size: clamp(31px, 4.1vw, 56px);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.home-consumer-intro p {
+  max-width: 60ch;
+  margin: var(--space-3) auto 0;
+  color: #43545c;
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.home-consumer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 30px);
+  width: min(100%, 1140px);
+}
+.home-consumer-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(12px, 1.35vw, 20px);
+  border: 1px solid #dce7e6;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: 0 8px 24px #041c310a;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), box-shadow var(--transition-fast),
+    scale 360ms cubic-bezier(.2,.7,.3,1);
+}
+.home-consumer .home-consumer-card:is(:hover, :focus-visible) {
+  filter: none;
+  color: var(--surface);
+  background-color: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 14px 32px #041c311a;
+}
+.home-consumer-card :is(.home-consumer-label, .home-consumer-description, .home-consumer-action) {
+  transition: color var(--transition-fast);
+}
+.home-consumer-card:is(:hover, :focus-visible) :is(.home-consumer-label, .home-consumer-description, .home-consumer-action) {
+  color: var(--surface);
+}
+.home-consumer-card:is(:hover, :focus-visible) .home-consumer-icon { background-color: #ffffff24; }
+.home-consumer-card:is(:hover, :focus-visible) .home-consumer-icon img { filter: brightness(0) invert(1); }
+.home-consumer-image {
+  aspect-ratio: 2 / 1;
+  min-height: 144px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.home-consumer-image img { display: block; width: 100%; height: 100%; }
+.home-consumer-image img:not(.pet-packshot) { object-fit: cover; }
+.home-consumer-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: clamp(16px, 1.6vw, 24px) var(--space-1) var(--space-1);
+}
+.home-consumer-content h3 { font-size: clamp(27px, 3vw, 40px); font-weight: 650; line-height: 1.08; letter-spacing: -.045em; }
+.home-consumer-label { color: #28617e; font-size: 12px; font-weight: 700; letter-spacing: .09em; }
+.home-consumer-description { max-width: 40ch; color: #43545c; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.5; }
+.home-consumer-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  color: #154364;
+  font-size: 15px;
+  font-weight: 700;
+}
+.home-consumer-icon {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: #edf2f1;
+  transition: background-color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-consumer-card:is(:hover, :focus-visible) {
+    z-index: 1;
+    /* Keep the hover scale active while GSAP animates the scroll translation. */
+    scale: var(--consumer-hover-scale, 1.08) !important;
+  }
+  .home-consumer-icon img { transition: rotate 360ms cubic-bezier(.2,.7,.3,1); }
+  .home-consumer-card:is(:hover, :focus-visible) .home-consumer-icon img { rotate: 45deg; }
+}
+
+@media (max-width: 720px) {
+  .home-consumer-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+  .home-consumer-card { --consumer-hover-scale: 1.05; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader { display: none; }
+  .hero-video { display: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
