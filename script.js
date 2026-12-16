@@ -384,27 +384,24 @@ function mountPage(page) {
 
     let timer;
     let visible = false;
-    let paused = false;
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "rotation";
-    carousel.querySelector('[data-name="Controles"]').append(toggle);
+    let hoveredCard = null;
     function schedule() {
       clearTimeout(timer);
-      toggle.hidden = reduceMotion.matches;
-      if (visible && !paused && !gesture && !reduceMotion.matches && !document.hidden)
+      if (visible && !hoveredCard && !gesture && !reduceMotion.matches && !document.hidden)
         timer = setTimeout(() => selectSlide(current + 1), 4000);
     }
-    function pause(value) {
-      paused = value;
-      toggle.classList.toggle("play", paused);
-      const labels = { en: ["Pause", "Play"], es: ["Pausar", "Reanudar"] };
-      toggle.setAttribute("aria-label", (labels[document.documentElement.lang] || ["Pausar", "Retomar"])[Number(paused)]);
-      schedule();
+    for (const card of cards) {
+      card.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "mouse") return;
+        hoveredCard = card;
+        schedule();
+      });
+      card.addEventListener("pointerleave", event => {
+        if (event.pointerType !== "mouse" || hoveredCard !== card) return;
+        hoveredCard = null;
+        schedule();
+      });
     }
-    pause(false);
-    toggle.onclick = () => pause(!paused);
-    carousel.onfocusin = e => { if (e.target !== toggle && e.target.matches(":focus-visible")) pause(true); };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       schedule();

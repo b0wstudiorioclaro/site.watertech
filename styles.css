@@ -1245,15 +1245,13 @@ img[src$="fachada.webp"] { object-position:48% center; }
 .home .operation-slide[data-side=left] { transform:translate3d(-111%,0,-260px) rotateY(25deg); }
 .home .operation-slide[data-position=previous] { transform:translate3d(-84%,0,-165px) rotateY(16deg); }
 .home .operation-slide[data-position=next] { transform:translate3d(-16%,0,-165px) rotateY(-16deg); }
-.home .operation-slide[data-position=current] { transform:translate3d(-50%,0,0) rotateY(0); }
+.home .operation-slide[data-position=current] { pointer-events:auto; transform:translate3d(-50%,0,0) rotateY(0); }
 .home .operation-slide img.object-cover { border-radius:inherit; }
 .home .operation-slide [data-name="Título e descrição"] p:last-child { font-size:clamp(14px,2.7cqw,16px);line-height:1.4; }
 .home .operations-carousel [data-name=Controles] { inset:auto auto 0 50%; width:min(100%,390px); max-width:100%; justify-content:center; gap:clamp(3px,2cqw,12px); }
 .home .operations-carousel [data-name=Indicadores] { display:flex;flex-wrap:nowrap;gap:3px; }
 .home .operations-carousel [data-slide-index] { height:44px; }
-.home .operations-carousel :is([data-slide-step],.rotation) { width:44px;height:44px;flex:none; }
-.rotation { color:white; border:1px solid #ffffff59; background:#ffffff14; border-radius:50%;cursor:pointer; }
-.rotation[hidden] {display:none}
+.home .operations-carousel [data-slide-step] { width:44px;height:44px;flex:none; }
 @media(max-width:739px) {
  .home .home-operations { padding-inline:16px; }
  .home .operations-carousel { max-width:485px; }
@@ -1271,9 +1269,6 @@ img[src$="fachada.webp"] { object-position:48% center; }
 .page-canvas a[data-name^="Case ·"] > [data-name^="Registros"] { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .page-canvas a[data-name^="Case ·"] > [data-name^="Registros"] > div { width:100%; height:auto; aspect-ratio:1.365; }
 .home .operation-slide { background:#08223a; }
-.rotation { display:grid;place-items:center; }
-.rotation::before { content:"";width:10px;height:14px;border-inline:3px solid white; }
-.rotation.play::before { width:0;height:0;border:7px solid transparent;border-left:11px solid white;transform:translateX(5px); }
 @media(min-width:740px) and (max-width:1100px) {
  .home #sec-173-6003 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
  .home #sec-173-6003 > div { min-width:0; }
