@@ -1,4 +1,6 @@
 window.watertechTranslations = {
+  "Fale com um consultor": ["Talk to a consultant", "Hable con un consultor"],
+  "Fachada da WaterTech": ["WaterTech headquarters", "Fachada de WaterTech"],
   ", higienização industrial e tratamento de águas industriais com produtos especializados e assessoria técnica para os desafios da sua operação.": [
     ", industrial sanitation and industrial water treatment, with specialized products and technical support for the challenges of your operation.",
     ", higienización industrial y tratamiento de aguas industriales, con productos especializados y asesoría técnica para los desafíos de su operación."

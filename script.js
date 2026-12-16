@@ -382,11 +382,49 @@ function mountPage(page) {
     let gesture;
     let swiped = false;
 
+    let timer;
+    let visible = false;
+    let paused = false;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "rotation";
+    carousel.querySelector('[data-name="Controles"]').append(toggle);
+    function schedule() {
+      clearTimeout(timer);
+      toggle.hidden = reduceMotion.matches;
+      if (visible && !paused && !gesture && !reduceMotion.matches && !document.hidden)
+        timer = setTimeout(() => selectSlide(current + 1), 4000);
+    }
+    function pause(value) {
+      paused = value;
+      toggle.classList.toggle("play", paused);
+      const labels = { en: ["Pause", "Play"], es: ["Pausar", "Reanudar"] };
+      toggle.setAttribute("aria-label", (labels[document.documentElement.lang] || ["Pausar", "Retomar"])[Number(paused)]);
+      schedule();
+    }
+    pause(false);
+    toggle.onclick = () => pause(!paused);
+    carousel.onfocusin = e => { if (e.target !== toggle && e.target.matches(":focus-visible")) pause(true); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    });
+    observer.observe(carousel);
+    document.addEventListener("visibilitychange", schedule);
+    reduceMotion.addEventListener("change", schedule);
+    carousel.addEventListener("dispose", () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", schedule);
+      reduceMotion.removeEventListener("change", schedule);
+    });
     function selectSlide(index) {
+      schedule();
       current = (index + cards.length) % cards.length;
       cards.forEach((card, cardIndex) => {
         const distance = (cardIndex - current + cards.length) % cards.length;
         const position = { 0: "current", 1: "next", [cards.length - 1]: "previous" }[distance] || "hidden";
+        card.dataset.side = distance > cards.length / 2 ? "left" : "right";
         card.dataset.position = position;
         card.setAttribute("aria-hidden", String(position === "hidden"));
         if (card.matches("button")) card.tabIndex = -1;
@@ -397,14 +435,15 @@ function mountPage(page) {
     carousel.addEventListener("pointerdown", (event) => {
       swiped = false;
       if (!event.isPrimary || event.pointerType !== "touch" || event.target.closest("[data-slide-index], [data-slide-step]")) return;
+      clearTimeout(timer);
       gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
     });
-    carousel.addEventListener("pointercancel", () => { gesture = undefined; });
+    carousel.addEventListener("pointercancel", () => { gesture = undefined; schedule(); });
     carousel.addEventListener("pointerup", (event) => {
       if (gesture?.id !== event.pointerId) return;
       const distance = event.clientX - gesture.x;
       const vertical = event.clientY - gesture.y;
-      gesture = undefined;
+      gesture = undefined; schedule();
       if (Math.abs(distance) < Math.max(36, Math.abs(vertical) * 1.3)) return;
       swiped = true;
       selectSlide(current + (distance < 0 ? 1 : -1));
@@ -507,6 +546,7 @@ async function loadRoute(url, { destination, backOrForward = false } = {}) {
         if (active) link.setAttribute("aria-current", active);
         else link.removeAttribute("aria-current");
       });
+      pageContainer.querySelector(".operations-carousel")?.dispatchEvent(new Event("dispose"));
       pageContainer.replaceChildren(nextPage);
       window.watertechLanguage?.translate(nextPage);
 
